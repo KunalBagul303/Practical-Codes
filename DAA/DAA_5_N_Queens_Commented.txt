@@ -1,0 +1,58 @@
+# Practical 5
+
+# Problem Statement:
+# Design an n-Queens matrix having first Queen placed. Use backtracking to place remaining Queens to generate the final n-Queen matrix.
+
+# Program (Python):
+
+
+n = int(input("Enter number of queens: "))
+first = int(input("Enter first queen column (1 to n): ")) - 1
+board = [-1] * n
+
+def solve(row):
+    if row == n:
+        return True
+    for col in range(n):
+        if all(board[r] != col and
+               abs(board[r] - col) != row - r
+               for r in range(row)):
+            board[row] = col
+            if solve(row + 1):
+                return True
+            board[row] = -1
+    return False
+
+if n > 0 and 0 <= first < n:
+    board[0] = first
+    if solve(1):
+        for col in board:
+            print(*[int(j == col) for j in range(n)])
+    else:
+        print("No solution")
+else:
+    print("Invalid input")
+
+
+# Simple Explanation (Hinglish):
+# 1. n queens ki sankhya hai. first pehli queen ka column hai. Minus 1 se column zero-based ho jata hai.
+# 2. board list mein har row ki queen ka column store hota hai. -1 ka matlab queen abhi place nahi hui.
+# 3. solve(row) remaining rows mein queen place karta hai. row == n ka matlab sab queens place ho gayi.
+# 4. all() check karta hai ki previous queens same column ya diagonal mein na ho. Har row mein ek queen hi place hoti hai.
+# 5. Safe column milne par queen place karke solve(row+1) call karte hain.
+# 6. Agar aage solution nahi milta, board[row] = -1 se queen hata kar next column try karte hain. Ise backtracking kehte hain.
+# 7. board[0] = first se pehli queen fixed rehti hai. solve(1) second row se start hota hai.
+# 8. Final matrix mein 1 queen hai aur 0 empty position hai. Solution na mile to No solution print hota hai.
+# Viva: Backtracking mein wrong choice undo karke dusri choice try karte hain.
+
+# Sample Run:
+# Input values:
+# 4
+# 2
+
+# Program output (including prompts):
+# Enter number of queens: Enter first queen column (1 to n): 0 1 0 0
+# 0 0 0 1
+# 1 0 0 0
+# 0 0 1 0
+

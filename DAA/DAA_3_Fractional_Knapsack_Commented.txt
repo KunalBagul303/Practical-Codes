@@ -1,0 +1,42 @@
+# Practical 3
+
+# Problem Statement:
+# Write a program to solve a fractional Knapsack problem using a greedy method.
+
+# Program (Python):
+
+
+weights = [10, 20, 30]
+values = [60, 100, 120]
+capacity = int(input("Enter capacity: "))
+items = sorted(zip(weights, values),
+               key=lambda x: x[1] / x[0], reverse=True)
+total = 0
+
+for w, v in items:
+    if capacity <= 0:
+        break
+    take = min(w, capacity)
+    total += take * v / w
+    capacity -= take
+
+print("Maximum value:", total)
+
+
+# Simple Explanation (Hinglish):
+# 1. weights aur values mein teen items ka weight aur profit diya hai.
+# 2. capacity user se bag ki maximum capacity leti hai.
+# 3. zip weight aur value ko pair karta hai. sorted aur lambda value/weight ratio ke hisaab se descending order mein sort karte hain.
+# 4. take = min(w, capacity): Jitna item bag mein fit ho sake utna lete hain.
+# 5. total += take * v / w: Liye gaye portion ka profit add karte hain.
+# 6. capacity -= take: Remaining capacity kam karte hain. Bag full hone par loop rukta hai.
+# Example: 50 capacity mein pehle 10 aur 20 weight ki items, phir 30 weight wali item ka 20 portion lete hain. Profit = 60 + 100 + 80 = 240.
+# Viva: Greedy method mein highest value/weight ratio pehle select hota hai. Item ka fraction allowed hai.
+
+# Sample Run:
+# Input values:
+# 50
+
+# Program output (including prompts):
+# Enter capacity: Maximum value: 240.0
+

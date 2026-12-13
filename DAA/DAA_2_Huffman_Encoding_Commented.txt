@@ -1,0 +1,48 @@
+# Practical 2
+
+# Problem Statement:
+# Write a program to implement Huffman Encoding using a greedy strategy.
+
+# Program (Python):
+
+
+import heapq
+from collections import Counter
+
+text = input("Enter text: ")
+heap = []
+for ch, freq in Counter(text).items():
+    heap.append((freq, [(ch, "")]))
+heapq.heapify(heap)
+
+while len(heap) > 1:
+    f1, left = heapq.heappop(heap)
+    f2, right = heapq.heappop(heap)
+    left = [(ch, "0" + code) for ch, code in left]
+    right = [(ch, "1" + code) for ch, code in right]
+    heapq.heappush(heap, (f1 + f2, left + right))
+
+if heap:
+    codes = {ch: code or "0" for ch, code in heap[0][1]}
+    print("Huffman codes:", codes)
+    print("Encoded text:", "".join(codes[ch] for ch in text))
+
+
+# Simple Explanation (Hinglish):
+# 1. Counter(text): Har character kitni baar aaya hai, ye count karta hai.
+# 2. heapq.heapify(heap): Min heap banata hai, jisse sabse kam frequency pehle milti hai.
+# 3. heappop: Do minimum frequency groups nikalta hai.
+# 4. Left group ke code ke aage 0 aur right group ke aage 1 lagata hai.
+# 5. heappush: Dono groups ko combine karke wapas heap mein daalta hai. Ek group bachne tak repeat karta hai.
+# 6. codes dictionary se har character ka binary code milta hai. join se poora encoded text banta hai.
+# Viva: Huffman ek greedy data compression algorithm hai. Frequent characters ko generally shorter codes milte hain.
+# Library: heapq aur collections Python mein built-in hain.
+
+# Sample Run:
+# Input values:
+# aabbc
+
+# Program output (including prompts):
+# Enter text: Huffman codes: {'b': '0', 'c': '10', 'a': '11'}
+# Encoded text: 11110010
+

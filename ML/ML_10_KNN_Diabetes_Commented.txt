@@ -1,0 +1,54 @@
+# Practical 10
+#
+# Problem Statement:
+# Implement K-Nearest Neighbors Algorithm on diabetes.csv dataset.
+#
+# Required Libraries: numpy, pandas, scikit-learn
+#
+# CMD Command:
+# python -m pip install numpy pandas scikit-learn
+
+# Program (Python):
+
+import pandas as pd
+import numpy as np
+from sklearn.model_selection import train_test_split
+from sklearn.preprocessing import StandardScaler
+from sklearn.neighbors import KNeighborsClassifier
+from sklearn.pipeline import make_pipeline
+from sklearn.metrics import accuracy_score, confusion_matrix
+
+try:
+    df = pd.read_csv('diabetes.csv').dropna()
+except FileNotFoundError:
+    rng = np.random.default_rng(42)
+    df = pd.DataFrame({'Glucose': rng.integers(70, 200, 200), 'BMI': rng.uniform(18, 45, 200), 'Age': rng.integers(21, 75, 200)})
+    df['Outcome'] = ((df.Glucose > 130) & (df.BMI > 27)).astype(int)
+    print('Using synthetic sample data')
+X = df.drop(columns='Outcome')
+y = df['Outcome']
+X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=.2, random_state=42, stratify=y)
+model = make_pipeline(StandardScaler(), KNeighborsClassifier(n_neighbors=5))
+model.fit(X_train, y_train)
+pred = model.predict(X_test)
+print('Accuracy:', accuracy_score(y_test, pred))
+print('Confusion Matrix:')
+print(confusion_matrix(y_test, pred))
+
+# Simple Hinglish Explanation:
+# 1. Pandas diabetes.csv read karta hai aur missing rows remove karta hai.
+# 2. CSV nahi milti to dummy Glucose, BMI, Age aur Outcome data banaya jata hai.
+# 3. X input features hain aur y Outcome target hai (0 ya 1).
+# 4. 80% data training aur 20% testing ke liye split hota hai.
+# 5. StandardScaler features ko comparable scale par lata hai.
+# 6. KNN mein k=5 hai: nearest 5 training points ki majority class se prediction hoti hai.
+# 7. fit() training data use karta hai aur predict() test data ki class batata hai.
+# 8. Accuracy correct predictions ka proportion hai. Confusion matrix correct aur wrong predictions ki counts dikhata hai.
+# Viva: KNN supervised classification algorithm hai. Dummy data ka result real medical diagnosis nahi hai.
+
+# Sample Output (using sample data where applicable):
+# Using synthetic sample data
+# Accuracy: 0.9
+# Confusion Matrix:
+# [[25  2]
+#  [ 2 11]]

@@ -1,0 +1,31 @@
+# Practical 9
+#
+# Problem Statement:
+# Implement Gradient Descent Algorithm to find the local minima of a function. For example, find the local minima of y = (x+3)^2 starting from x = 2.
+#
+# Required Libraries: None
+#
+# CMD Command: No installation required.
+
+# Program (Python):
+
+x = 2.0
+learning_rate = 0.1
+for i in range(100):
+    gradient = 2 * (x + 3)
+    x = x - learning_rate * gradient
+print('Minimum at x =', round(x, 6))
+print('Minimum value =', round((x + 3)**2, 6))
+
+# Simple Hinglish Explanation:
+# 1. Function y = (x+3)^2 ka minimum find karna hai.
+# 2. x = 2 starting point hai aur learning_rate = 0.1 step size hai.
+# 3. gradient = 2*(x+3) function ka derivative (slope) hai.
+# 4. x = x - learning_rate * gradient se x minimum ki taraf move karta hai.
+# 5. Loop 100 baar update karta hai.
+# 6. Last mein minimum ke paas x aur function ki value print hoti hai.
+# Viva: Gradient Descent slope ki opposite direction mein move karke minimum find karta hai.
+
+# Sample Output (using sample data where applicable):
+# Minimum at x = -3.0
+# Minimum value = 0.0

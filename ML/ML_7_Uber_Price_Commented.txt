@@ -1,0 +1,77 @@
+# Practical 7
+#
+# Problem Statement:
+# Predict the price of the Uber ride from a given pickup point to the agreed drop-off location. Pre-process the dataset, identify outliers, check correlation, implement linear regression and random forest regression, and compare R2 and RMSE.
+#
+# Required Libraries: numpy, pandas, scikit-learn
+#
+# CMD Command:
+# python -m pip install numpy pandas scikit-learn
+
+# Program (Python):
+
+import pandas as pd
+import numpy as np
+from sklearn.model_selection import train_test_split
+from sklearn.linear_model import LinearRegression
+from sklearn.ensemble import RandomForestRegressor
+from sklearn.metrics import r2_score, mean_squared_error
+
+rng = np.random.default_rng(42)
+try:
+    df = pd.read_csv('uber.csv')
+except FileNotFoundError:
+    df = pd.DataFrame({'pickup_longitude': -74 + rng.normal(0, .02, 200), 'pickup_latitude': 40.7 + rng.normal(0, .02, 200), 'dropoff_longitude': -74 + rng.normal(0, .02, 200), 'dropoff_latitude': 40.7 + rng.normal(0, .02, 200)})
+    df['fare_amount'] = 3 + 200 * np.hypot(df.pickup_longitude - df.dropoff_longitude, df.pickup_latitude - df.dropoff_latitude) + rng.normal(0, 1, 200)
+    print('Using synthetic sample data')
+cols = ['pickup_longitude', 'pickup_latitude', 'dropoff_longitude', 'dropoff_latitude', 'fare_amount']
+df = df[cols].apply(pd.to_numeric, errors='coerce').dropna()
+df = df[df.fare_amount > 0].copy()
+df['distance'] = np.hypot(df.pickup_longitude - df.dropoff_longitude, df.pickup_latitude - df.dropoff_latitude)
+q1, q3 = df.fare_amount.quantile([.25, .75])
+iqr = q3 - q1
+mask = df.fare_amount.between(q1 - 1.5 * iqr, q3 + 1.5 * iqr)
+print('Outliers:', (~mask).sum())
+df = df[mask]
+print(df.corr())
+X = df[['distance']]
+y = df.fare_amount
+X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=.2, random_state=42)
+for model in [LinearRegression(), RandomForestRegressor(random_state=42)]:
+    model.fit(X_train, y_train)
+    pred = model.predict(X_test)
+    print(type(model).__name__)
+    print('R2:', r2_score(y_test, pred))
+    print('RMSE:', np.sqrt(mean_squared_error(y_test, pred)))
+
+# Simple Hinglish Explanation:
+# 1. Pandas CSV data read karta hai aur NumPy calculations karta hai.
+# 2. uber.csv nahi milti to program dummy sample data banata hai.
+# 3. Missing aur invalid values remove hoti hain.
+# 4. Pickup aur dropoff coordinates ke difference se approximate distance nikalta hai (actual road distance nahi).
+# 5. IQR method se unusual fare values (outliers) identify aur remove hote hain.
+# 6. Correlation batata hai ki numeric columns ka relation kitna hai.
+# 7. X input distance hai aur y target fare hai. 80% data training aur 20% testing ke liye hai.
+# 8. Linear Regression straight-line relation seekhta hai. Random Forest multiple decision trees use karta hai.
+# 9. fit() model train karta hai aur predict() fare predict karta hai.
+# 10. R2 jitna 1 ke paas ho aur RMSE jitna kam ho, model generally utna better hai.
+# Viva: Regression ka use numerical value predict karne ke liye hota hai.
+
+# Sample Output (using sample data where applicable):
+# Using synthetic sample data
+# Outliers: 2
+#                    pickup_longitude  pickup_latitude  ...  fare_amount  distance
+# pickup_longitude           1.000000        -0.097548  ...     0.047183  0.041012
+# pickup_latitude           -0.097548         1.000000  ...    -0.080755 -0.033116
+# dropoff_longitude         -0.008451         0.049955  ...    -0.006068 -0.009362
+# dropoff_latitude           0.033113        -0.024992  ...    -0.062360 -0.081035
+# fare_amount                0.047183        -0.080755  ...     1.000000  0.966148
+# distance                   0.041012        -0.033116  ...     0.966148  1.000000
+# 
+# [6 rows x 6 columns]
+# LinearRegression
+# R2: 0.9316464719308801
+# RMSE: 1.0363478895604346
+# RandomForestRegressor
+# R2: 0.8972952281163405
+# RMSE: 1.2703412796654627

@@ -1,0 +1,42 @@
+# Practical 4
+
+# Problem Statement:
+# Write a program to solve a 0-1 Knapsack problem using dynamic programming or branch and bound strategy.
+
+# Program (Python):
+
+
+weights = [10, 20, 30]
+values = [60, 100, 120]
+capacity = int(input("Enter capacity: "))
+n = len(weights)
+dp = [[0] * (capacity + 1) for i in range(n + 1)]
+
+for i in range(1, n + 1):
+    for w in range(capacity + 1):
+        dp[i][w] = dp[i - 1][w]
+        if weights[i - 1] <= w:
+            dp[i][w] = max(dp[i][w], values[i - 1] +
+                           dp[i - 1][w - weights[i - 1]])
+
+print("Maximum value:", dp[n][capacity])
+
+
+# Simple Explanation (Hinglish):
+# 1. weights, values aur capacity bag aur items ki information hain.
+# 2. dp table mein dp[i][w] ka matlab pehli i items se capacity w par maximum profit hai.
+# 3. Outer loop items par aur inner loop har possible capacity par chalta hai.
+# 4. dp[i-1][w] ka matlab current item nahi lena.
+# 5. Agar item fit hoti hai, to uski value aur remaining capacity ka previous best profit add karte hain.
+# 6. max() item lene aur nahi lene mein se better option select karta hai.
+# 7. dp[n][capacity] final maximum profit deta hai.
+# Example: Capacity 50 mein weight 20 aur 30 ki items lene par profit 100 + 120 = 220.
+# Viva: 0-1 Knapsack mein item puri leni hai ya bilkul nahi leni. Dynamic programming previous results store karti hai.
+
+# Sample Run:
+# Input values:
+# 50
+
+# Program output (including prompts):
+# Enter capacity: Maximum value: 220
+
