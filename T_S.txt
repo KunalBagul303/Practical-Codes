@@ -1,0 +1,357 @@
+Practical 1: Fibonacci Series Using Recursive and Non-Recursive Methods
+10 Viva Questions and Answers
+
+1. What is Fibonacci series?
+A sequence where each number is the sum of the previous two numbers.
+
+2. What are the first two numbers?
+0 and 1.
+
+3. What is recursion?
+A function calling itself is called recursion.
+
+4. What is iteration?
+Repeating statements using loops.
+
+5. What is the base condition?
+It stops recursive calls. Here, n <= 1.
+
+6. Which function is used for recursion?
+recursive().
+
+7. Which loop is used in iteration?
+For loop.
+
+8. What is the difference between recursion and iteration?
+Recursion uses function calls, while iteration uses loops.
+
+9. Which method uses less memory?
+Iterative method.
+
+10. What is the output for n = 5?
+Both methods return 5.
+
+Time Complexity:
+- Recursive: O(2^n)
+- Iterative: O(n)
+Space Complexity:
+- Recursive: O(n)
+- Iterative: O(1)
+
+
+
+Practical 2: Huffman Encoding Using Greedy Strategy
+10 Viva Questions and Answers
+
+1. What is Huffman Encoding?
+It is a lossless data compression technique.
+
+2. Which strategy is used?
+Greedy strategy.
+
+3. What is a greedy algorithm?
+It selects the best choice at each step.
+
+4. What is frequency?
+Number of times a character appears.
+
+5. What is a min heap?
+A data structure that gives the smallest element first.
+
+6. Which library is used for heap?
+heapq.
+
+7. What is the use of Counter()?
+It counts the frequency of characters.
+
+8. What do 0 and 1 represent?
+Left and right branches of the Huffman tree.
+
+9. What is lossless compression?
+Original data can be recovered without losing information.
+
+10. Why is Huffman Encoding useful?
+It reduces the number of bits required to store data.
+
+Time Complexity: O(n log n) (n = distinct characters)
+
+Space Complexity: O(n) (n = distinct characters)
+
+
+
+Practical 3: Fractional Knapsack Using Greedy Method
+10 Viva Questions and Answers
+
+1. What is the Knapsack problem?
+It is an optimization problem to maximize profit within a given capacity.
+
+2. What is Fractional Knapsack?
+It allows taking a fraction of an item.
+
+3. Which technique is used?
+Greedy method.
+
+4. What is value/weight ratio?
+Profit divided by weight.
+
+5. Why do we sort items?
+To select items with the highest value/weight ratio first.
+
+6. What is the use of zip()?
+It combines weights and values into pairs.
+
+7. What is lambda?
+It is a small anonymous function.
+
+8. What is the use of min()?
+It selects the smaller value between item weight and remaining capacity.
+
+9. Can we take half an item?
+Yes, fractional items are allowed.
+
+10. What is the maximum profit for capacity 50?
+240.
+
+Time Complexity: O(n log n)
+
+Space Complexity: O(n)
+
+
+
+Practical 4: 0-1 Knapsack Using Dynamic Programming
+10 Viva Questions and Answers
+
+1. What is 0-1 Knapsack?
+Each item is either selected completely or not selected.
+
+2. Which technique is used?
+Dynamic Programming.
+
+3. What is Dynamic Programming?
+It solves problems by storing results of smaller subproblems.
+
+4. What does 0-1 mean?
+0 means not selected and 1 means selected.
+
+5. What is the purpose of the DP table?
+It stores maximum profit for different capacities and items.
+
+6. What does dp[i][w] represent?
+Maximum profit using the first i items with capacity w.
+
+7. Why do we use max()?
+To choose between taking and not taking an item.
+
+8. Can we take half an item?
+No.
+
+9. Difference between 0-1 and Fractional Knapsack?
+0-1 does not allow fractions, but Fractional allows fractions.
+
+10. What is the maximum value for capacity 50?
+220.
+
+Time Complexity: O(n × W)
+
+Space Complexity: O(n × W)
+
+Here, n = number of items and W = capacity.
+
+
+
+Practical 5: N-Queens Problem Using Backtracking
+10 Viva Questions and Answers
+
+1. What is the N-Queens problem?
+Placing N queens on an N×N chessboard without attacking each other.
+
+2. Which technique is used?
+Backtracking.
+
+3. What is backtracking?
+Trying a choice and undoing it if it leads to failure.
+
+4. How many queens are placed?
+N queens.
+
+5. Can two queens be in the same row?
+No.
+
+6. Can two queens be in the same column?
+No.
+
+7. What is diagonal attack?
+When two queens are on the same diagonal, they attack each other.
+
+8. What is the use of solve(row)?
+It places queens row by row.
+
+9. What does -1 represent?
+It represents a row where the queen is not placed yet.
+
+10. What is the output for N = 4 and first column = 2?
+A valid 4×4 matrix containing four queens.
+
+Time Complexity: O(N!) (worst-case upper bound)
+
+Space Complexity: O(N) (auxiliary space)
+
+
+
+Practical 7: Uber Fare Prediction Using Linear Regression and Random Forest
+10 Viva Questions & Answers
+
+Q1. What is regression?
+Ans: Regression is used to predict continuous numerical values.
+
+Q2. Which algorithms are used?
+Ans: Linear Regression and Random Forest Regression.
+
+Q3. What is Linear Regression?
+Ans: It predicts values using a straight-line relationship between input and output.
+
+Q4. What is Random Forest Regression?
+Ans: It uses multiple decision trees to predict numerical values.
+
+Q5. What is an outlier?
+Ans: An outlier is an unusually high or low value in a dataset.
+
+Q6. What is the IQR method?
+Ans: It is a method used to identify and remove outliers.
+
+Q7. What is correlation?
+Ans: It measures the relationship between two variables.
+
+Q8. What is R2 score?
+Ans: It measures how well the model explains the target values.
+
+Q9. What is RMSE?
+Ans: Root Mean Squared Error measures prediction errors.
+
+Q10. Which model performed better in the sample output?
+Ans: Linear Regression performed better because it had higher R2 and lower RMSE.
+
+Time Complexity:
+- Linear Regression: O(n)
+- Random Forest: O(T × n × log n) approximately
+Space Complexity:
+- Linear Regression: O(n)
+- Random Forest: O(T × n) approximately
+Here, n = number of samples and T = number of trees.
+
+Practical 8: Email Spam Detection Using Naive Bayes
+10 Viva Questions & Answers
+
+Q1. What is Spam Detection?
+Ans: It identifies whether an email is spam or not spam.
+
+Q2. Which algorithm is used?
+Ans: Naive Bayes algorithm.
+
+Q3. What is binary classification?
+Ans: Classification into two categories.
+
+Q4. What are the two classes in this program?
+Ans: Spam and NotSpam.
+
+Q5. What is Naive Bayes?
+Ans: It is a classification algorithm based on Bayes' theorem.
+
+Q6. What is CountVectorizer?
+Ans: It converts text into numerical word counts.
+
+Q7. What is MultinomialNB?
+Ans: It is a Naive Bayes classifier suitable for word-count data.
+
+Q8. What is the use of fit()?
+Ans: It trains the model using sample emails.
+
+Q9. What is the use of predict()?
+Ans: It predicts whether an email is Spam or NotSpam.
+
+Q10. What is a false positive?
+Ans: When a normal email is incorrectly classified as spam.
+
+Time Complexity: O(N × L + V) approximately for this implementation's text processing and training.
+
+Space Complexity: O(V + N × L) approximately.
+
+Here, N = number of emails, L = average email length and V = vocabulary size.
+
+Practical 9: Gradient Descent Algorithm to Find Local Minima
+10 Viva Questions & Answers
+
+Q1. What is Gradient Descent?
+Ans: It is an optimization algorithm used to find the minimum value of a function.
+
+Q2. What is the main purpose of Gradient Descent?
+Ans: To minimize the value of a function.
+
+Q3. What is a gradient?
+Ans: A gradient represents the slope or rate of change of a function.
+
+Q4. What is learning rate?
+Ans: It controls the step size during each update.
+
+Q5. What is the initial value of x in this program?
+Ans: 2.0.
+
+Q6. What is the function used in this program?
+Ans: y = (x + 3)².
+
+Q7. What is the derivative of the function?
+Ans: 2(x + 3).
+
+Q8. What is the use of the for loop?
+Ans: It updates x repeatedly to reach the minimum.
+
+Q9. What is the minimum point of this function?
+Ans: x = -3 and minimum value = 0.
+
+Q10. What happens if the learning rate is too high?
+Ans: The algorithm may overshoot the minimum or fail to converge.
+
+Time Complexity: O(I)
+
+Space Complexity: O(1)
+
+Here, I = number of iterations.
+
+Practical 10: K-Nearest Neighbors (KNN) on Diabetes Dataset
+10 Viva Questions & Answers
+
+Q1. What is KNN?
+Ans: K-Nearest Neighbors is a supervised machine learning algorithm.
+
+Q2. Which type of algorithm is KNN?
+Ans: Classification and regression algorithm.
+
+Q3. What is the value of K in this program?
+Ans: K = 5.
+
+Q4. What is the use of KNN?
+Ans: It predicts the class based on the nearest data points.
+
+Q5. What is supervised learning?
+Ans: Learning from labeled training data.
+
+Q6. What is StandardScaler?
+Ans: It scales features to have comparable ranges.
+
+Q7. What is the use of train_test_split()?
+Ans: It divides data into training and testing sets.
+
+Q8. What is the use of fit()?
+Ans: It prepares the model using training data.
+
+Q9. What is accuracy?
+Ans: It measures the proportion of correct predictions.
+
+Q10. What is a confusion matrix?
+Ans: It shows correct and incorrect classification counts.
+
+Time Complexity: O(N × D) per query approximately.
+
+Space Complexity: O(N × D)
+
+Here, N = training samples and D = number of features.
